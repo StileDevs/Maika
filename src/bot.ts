@@ -1,7 +1,7 @@
 import { logger } from "@/core/logger";
 import { client } from "@/core/client";
 import { config } from "@/config";
-import { Events } from "discord.js";
+import { ActivityType, Events } from "discord.js";
 import { connectToDatabase } from "@/storage/database";
 import { handleInteraction } from "@/handlers/interaction";
 import { handleMessage } from "@/handlers/message";
@@ -29,6 +29,16 @@ async function main() {
             .catch((err) => {
                 throw err;
             });
+
+        client.user?.setPresence({
+            status: "online",
+            activities: [
+                {
+                    name: "Coming Soon | maid.jad.li",
+                    type: ActivityType.Custom,
+                },
+            ],
+        });
     } catch (err) {
         logger.error(err, "Failed to start main");
         throw err;
