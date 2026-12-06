@@ -5,6 +5,7 @@ import { Events } from "discord.js";
 import { connectToDatabase } from "@/storage/database";
 import { handleInteraction } from "@/handlers/interaction";
 import { handleMessage } from "@/handlers/message";
+import { web } from "./website/web";
 
 client.once(Events.ClientReady, (client) => {
     logger.info(`Logged in as ${client.user?.tag}`);
@@ -19,6 +20,7 @@ client.on(Events.MessageCreate, handleMessage);
 async function main() {
     try {
         await connectToDatabase();
+        await web();
         await client
             .login(config.discord.token)
             .then(() => {
